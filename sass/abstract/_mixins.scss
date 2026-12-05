@@ -1,0 +1,8 @@
+// Mixins
+@mixin flex-center($justify: center) {
+    display: flex;
+    justify-content: $justify;
+    align-items: center;
+    margin-left: auto;
+    margin-right: auto;
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/main.css">
+    <title>Document</title>
+</head>
+<body>
+    <section class="login__panel">
+      <form class="card" action="#" method="post">
+        <header class="card__header">
+          <h1 class="card__title">Sign in</h1>
+          <p class="card__subtitle">Enter your details to reach your account.</p>
+        </header>
+
+        <div class="field">
+          <label class="field__label" for="email">Email</label>
+          <input class="field__input" type="email" id="email" name="email"
+                 placeholder="you@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <div class="field__row">
+            <label class="field__label" for="password">Password</label>
+          </div>
+          <input class="field__input" type="password" id="password" name="password"
+                 placeholder="At least 8 characters" autocomplete="current-password" required>
+            <a class="field__link" href="#">Forgot password?</a>
+
+        </div>
+
+        <label class="check">
+            <span>Keep me signed in</span>
+            <input class="check__box" type="checkbox" name="remember">
+        </label>
+
+        <button class="btn btn--primary" type="submit">Log in</button>
+
+        <p class="card__footer">New here? <a class="field__link" href="#">Create an account</a></p>
+      </form>
+    </section>
+</body>
+</html>

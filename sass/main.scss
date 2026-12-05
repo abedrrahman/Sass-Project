@@ -1,0 +1,114 @@
+@use "abstract/_variable" as *;   // needed: rem() uses $font-size
+@use "abstract/_mixins" as *;   // needed: flex-center()
+@use "abstract/_functions" as *;   // needed: rem(), darker()
+@use "sass:math";
+@use "sass:color";
+
+
+.login__panel {
+    background-color: $primary-color;
+    box-sizing: border-box;
+    width: 90%;
+    border-radius: $panel-radius;
+    box-shadow: 4px 4px 4px $shadow-color;
+    max-width: $panel-max-width;
+    min-width: $panel-min-width;
+    padding: rem($panel-padding);
+    flex-direction: column;
+    margin-top: 5vw;
+    @include flex-center(space-around);
+
+    input {
+        width: 100%;
+        margin-bottom: rem($margin-bottom);
+        box-sizing: border-box;
+    }
+
+    .card__title {
+        text-align: center;
+        margin-bottom: rem($margin-bottom);
+        font-family: $main-font-family;
+    }
+
+    .card__subtitle {
+        font-size: rem($font-size);
+        font-family: $main-font-family;
+    }
+
+    .field__label {
+        font-size: rem($font-size);
+        font-family: $main-font-family;
+        margin-bottom: rem(15px);
+    }
+
+    .field__input {
+        font-size: rem($font-size);
+        font-family: $main-font-family;
+        border: $border;
+        border-radius: $small-radius;
+
+        &:hover {
+            border-color: darker($border-color);
+        }
+    }
+
+    .field__link {
+        font-size: rem($font-size);
+        font-family: $main-font-family;
+    }
+
+    .check__box {
+        appearance: none;
+        width: rem($checkbox-size);
+        height: rem($checkbox-size);
+        margin: 0;
+        border: $border;
+        border-radius: $small-radius;
+        background: $white;
+        cursor: pointer;
+        display: grid;
+        place-content: center;
+
+        &:hover {
+            border-color: darker($border-color);
+        }
+
+        &:checked {
+            background: $dark-color;
+            border-color: $dark-color;
+
+            &::after {
+                // the tick mark
+                content: "✓";
+                color: $white;
+                font-size: rem(14px);
+            }
+        }
+
+        &:focus-visible {
+            outline: $border-width solid $dark-color;
+            outline-offset: $border-width;
+        }
+    }
+
+    .check {
+        display: flex;
+        align-items: center;
+        gap: rem(8px);
+        margin-bottom: rem($margin-bottom);
+        cursor: pointer;
+    }
+
+    .btn {
+        font-size: rem(25px);
+        font-family: $main-font-family;
+        border: $border;
+        border-radius: $small-radius;
+        width: 100%;
+        cursor: pointer;
+
+        &:hover {
+            background: darker($white, 10%);
+        }
+    }
+}
